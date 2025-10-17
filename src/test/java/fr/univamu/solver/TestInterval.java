@@ -25,5 +25,23 @@ public class TestInterval {
 		var b = new Interval(-33, -5);
 		assertEquals("[-13,25]", a.add(b).toString());
 	}
+    @Test
+    void testSubtract() {
+        var a = new Interval(20, 30);
+        var b = new Interval(-33, -5);
+        assertEquals("[25,63]", a.sub(b).toString());
+    }
+    @Test
+    void testMultiply() {
+        var a = new Interval(20, 30);
+        var b = new Interval(-33, -5);
+        assertEquals("[-990,-100]", a.mul(b).toString());
+    }
+    @Test
+    void testDivide() {
+        var a = new Interval(20, 30);
+        var b = new Interval(-33, -5);
+        assertEquals("[-6,0]", a.div(b).toString());
+    }
 
 }
