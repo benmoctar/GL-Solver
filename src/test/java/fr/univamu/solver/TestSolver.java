@@ -136,4 +136,25 @@ public class TestSolver {
         assertEquals(49964L, solver.getNodesCounter());
     }
 
+    @Test
+    public void sixFoisLuiEgalEux() {
+        // Resoudre 6 * LUI = EUX
+        ISolver solver = new Solver();
+        var l = solver.newVar("L", 1, 9);
+        var u = solver.newVar("U", 0, 9);
+        var i = solver.newVar("I", 0, 9);
+        var e = solver.newVar("E", 1, 9);
+        var x = solver.newVar("X", 0, 9);
+        var lui = solver.expression(l, "*", 100, "+", u, "*", 10, "+", i);
+        var eux = solver.expression(e, "*", 100, "+", u, "*", 10, "+", x);
+        var sixLui = solver.expression(lui, "*", 6);
+        solver.addRelation(sixLui, "=", eux);
+        assertEquals(11, solver.solve());
+        assertEquals(655281109, solver.getNodesCounter());
+        solver.reduceAndCheckIntervalsStrategy();
+        assertEquals(11, solver.solve());
+        assertEquals(304437138, solver.getNodesCounter());
+
+    }
+
 }
