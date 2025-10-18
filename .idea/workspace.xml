@@ -89,8 +89,14 @@
     "Gradle.PrivateTestSolver.testQueens8.executor": "Run",
     "Gradle.PrivateTestSolver.testReduction.executor": "Run",
     "Gradle.TestAllDiff.test.executor": "Run",
+    "Gradle.TestInterval.exhaustiveAdd.executor": "Run",
+    "Gradle.TestInterval.exhaustiveDiv.executor": "Run",
+    "Gradle.TestInterval.exhaustiveMul.executor": "Run",
+    "Gradle.TestInterval.exhaustiveSub.executor": "Run",
     "Gradle.TestInterval.testAdd.executor": "Run",
     "Gradle.TestInterval.testDivide.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationAddition.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationDivision.executor": "Run",
     "Gradle.TestInterval.testMultiply.executor": "Run",
     "Gradle.TestInterval.testSubtract.executor": "Run",
     "Gradle.TestLocalSolver (1).executor": "Run",
@@ -148,8 +154,8 @@
       <recent name="fr.univamu.xxxx" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.TestInterval.testDivide">
-    <configuration name="TestInterval.testAdd" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.TestInterval.exhaustiveDiv">
+    <configuration name="TestInterval.exhaustiveAdd" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -162,7 +168,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testAdd&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveAdd&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -173,7 +179,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.testDivide" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestInterval.exhaustiveDiv" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -186,7 +192,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testDivide&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveDiv&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -197,7 +203,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.testMultiply" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestInterval.exhaustiveMul" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -210,7 +216,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testMultiply&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveMul&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -221,7 +227,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.testSubtract" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestInterval.exhaustiveSub" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -234,7 +240,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testSubtract&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveSub&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -245,7 +251,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestSolver.sixFoisLuiEgalEux" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestInterval.testExploreOperationDivision" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -258,7 +264,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestSolver.sixFoisLuiEgalEux&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.testExploreOperationDivision&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -271,11 +277,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.TestInterval.testDivide" />
-        <item itemvalue="Gradle.TestInterval.testMultiply" />
-        <item itemvalue="Gradle.TestInterval.testSubtract" />
-        <item itemvalue="Gradle.TestInterval.testAdd" />
-        <item itemvalue="Gradle.TestSolver.sixFoisLuiEgalEux" />
+        <item itemvalue="Gradle.TestInterval.exhaustiveDiv" />
+        <item itemvalue="Gradle.TestInterval.exhaustiveMul" />
+        <item itemvalue="Gradle.TestInterval.exhaustiveSub" />
+        <item itemvalue="Gradle.TestInterval.exhaustiveAdd" />
+        <item itemvalue="Gradle.TestInterval.testExploreOperationDivision" />
       </list>
     </recent_temporary>
   </component>
@@ -348,7 +354,7 @@
       <workItem from="1759247326415" duration="516000" />
       <workItem from="1759303430167" duration="1931000" />
       <workItem from="1759308516070" duration="4984000" />
-      <workItem from="1760708761455" duration="7299000" />
+      <workItem from="1760708761455" duration="15883000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
