@@ -48,9 +48,7 @@ public class TestInterval {
         assertEquals("[-6,0]", a.div(b).toString());
     }
 
-    private Interval exploreOperation(
-            java.util.function.BiFunction<Integer, Integer, Integer> operation,
-            Interval a, Interval b) {
+    private Interval exploreOperation(java.util.function.BiFunction<Integer, Integer, Integer> operation, Interval a, Interval b) {
 
         if (a.isEmpty() || b.isEmpty()) {
             return Interval.empty();
@@ -90,12 +88,12 @@ public class TestInterval {
             String name) {
 
         var all = buildAllNotEmptyIntervals(-8, 8);
-        all.add(Interval.empty()); // inclut le cas de l’intervalle vide
+        all.add(Interval.empty());
 
         for (Interval a : all) {
             for (Interval b : all) {
-                Interval expected = exploreOperation(intOp, a, b);   // vérité mathématique
-                Interval actual = intervalOp.apply(a, b);            // code testé
+                Interval expected = exploreOperation(intOp, a, b);
+                Interval actual = intervalOp.apply(a, b);
 
                 assertEquals(expected, actual,
                         () -> name + " failed for a=" + a + ", b=" + b +
@@ -111,6 +109,13 @@ public class TestInterval {
         var result = exploreOperation((x, y) -> x + y, a, b);
         assertEquals(new Interval(-2, 10), result);
     }
+   /* @Test
+    void testExploreOperationSubtraction() {
+        var a = new Interval(3, 10);
+        var b = new Interval(-5, 0);
+        var result = exploreOperation((x, y) -> x - y, a, b);
+        assertEquals(new Interval(3, 15), result);
+    }*/
     @Test
     void testExploreOperationDivision() {
         var a = new Interval(-10, 10);
@@ -135,4 +140,56 @@ public class TestInterval {
     void exhaustiveDiv(){
         testBiOperation((x, y) -> x / y, Interval::div, "DIV");
     }
+
+    @Test
+    void testBuildAllNotEmptyIntervals() {
+        var intervals = buildAllNotEmptyIntervals(0, 9);
+        assertEquals(55, intervals.size());
+        assertTrue(intervals.contains(new Interval(0, 0)));
+        assertTrue(intervals.contains(new Interval(0, 9)));
+        assertTrue(intervals.contains(new Interval(9, 9)));
+    }
+
+    @Test
+    void testOperationsWithEmptyIntervals() {
+        var empty = Interval.empty();
+        var full = new Interval(-5, 5);
+
+        assertTrue(empty.add(full).isEmpty());
+        assertTrue(full.add(empty).isEmpty());
+        assertTrue(empty.sub(full).isEmpty());
+        assertTrue(full.sub(empty).isEmpty());
+        assertTrue(empty.mul(full).isEmpty());
+        assertTrue(full.mul(empty).isEmpty());
+        assertTrue(empty.div(full).isEmpty());
+        assertTrue(full.div(empty).isEmpty());
+    }
+
+    @Test
+    void testDivisionIncludingZero() {
+        var a = new Interval(-10, 10);
+        var b = new Interval(-2, 2);
+        var result = a.div(b);
+        assertTrue(result.isNotEmpty());
+    }
+
+    @Test
+    void testSingletonOperations() {
+        var a = new Interval(5, 5);
+        var b = new Interval(2, 2);
+        assertEquals(new Interval(7, 7), a.add(b));
+        assertEquals(new Interval(3, 3), a.sub(b));
+        assertEquals(new Interval(10, 10), a.mul(b));
+        assertEquals(new Interval(2, 2), a.div(b));
+    }
+
+    @Test
+    void testSignsOperations() {
+        var pos = new Interval(1, 3);
+        var neg = new Interval(-4, -2);
+        assertEquals(new Interval(-12, -2), pos.mul(neg));
+        assertEquals(new Interval(-1, 0), pos.div(neg));
+    }
+
+
 }

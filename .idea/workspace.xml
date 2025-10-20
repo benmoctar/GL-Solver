@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives" />
+    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives">
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Constraint.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestInterval.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestInterval.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -23,7 +29,23 @@
         </task>
         <projects_view>
           <tree_state>
-            <expand />
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="GL-Solver" type="f1a62948:ProjectNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="GL-Solver" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="GL-Solver" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="verification" type="c8890929:TasksNode$1" />
+              </path>
+            </expand>
             <select />
           </tree_state>
         </projects_view>
@@ -33,9 +55,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Record" />
         <option value="Interface" />
         <option value="Class" />
+        <option value="Record" />
       </list>
     </option>
   </component>
@@ -66,6 +88,9 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="2mvqVujSHxI14AYjE6lvdsJNkMj" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -73,6 +98,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Gradle.Build GL-Solver.executor": "Run",
+    "Gradle.Build gl-solver.executor": "Run",
     "Gradle.GL-Solver [:fr.univamu.solver.Main.main()].executor": "Run",
     "Gradle.GL-Solver [build].executor": "Run",
     "Gradle.GL-Solver [clean].executor": "Run",
@@ -86,6 +112,7 @@
     "Gradle.PrivateTestSolver.testQueens8.executor": "Run",
     "Gradle.PrivateTestSolver.testReduction.executor": "Run",
     "Gradle.TestAllDiff.test.executor": "Run",
+    "Gradle.TestInterval.executor": "Run",
     "Gradle.TestInterval.exhaustiveAdd.executor": "Run",
     "Gradle.TestInterval.exhaustiveDiv.executor": "Run",
     "Gradle.TestInterval.exhaustiveMul.executor": "Run",
@@ -94,6 +121,7 @@
     "Gradle.TestInterval.testDivide.executor": "Run",
     "Gradle.TestInterval.testExploreOperationAddition.executor": "Run",
     "Gradle.TestInterval.testExploreOperationDivision.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationSubtraction.executor": "Run",
     "Gradle.TestInterval.testMultiply.executor": "Run",
     "Gradle.TestInterval.testSubtract.executor": "Run",
     "Gradle.TestLocalSolver (1).executor": "Run",
@@ -112,11 +140,14 @@
     "Gradle.TestPrivateSolver.testOptimization.executor": "Run",
     "Gradle.TestPrivateSolver.testPrivateSolver.executor": "Run",
     "Gradle.TestPrivateSolver.testReduction.executor": "Run",
+    "Gradle.TestSolver.executor": "Run",
     "Gradle.TestSolver.sixFoisLuiEgalEux.executor": "Run",
     "Gradle.TestSolver.testABC.executor": "Run",
     "Gradle.TestSolver.testConstraintMul2025.executor": "Run",
     "Gradle.Tests in 'GL-Solver'.executor": "Run",
     "Gradle.Tests in 'fr.univamu.solver'.executor": "Run",
+    "Gradle.gl-solver [check].executor": "Run",
+    "Gradle.gl-solver [test].executor": "Run",
     "JUnit.TestAllDiff.executor": "Run",
     "JUnit.TestAllDiff.test.executor": "Run",
     "JUnit.TestSolver.executor": "Run",
@@ -136,7 +167,7 @@
     "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "settings.editor.selected.configurable": "configurable.group.editor",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
@@ -151,8 +182,8 @@
       <recent name="fr.univamu.xxxx" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.TestInterval.exhaustiveDiv">
-    <configuration name="TestInterval.exhaustiveAdd" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.TestSolver">
+    <configuration name="TestInterval" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -165,7 +196,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveAdd&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -176,7 +207,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.exhaustiveDiv" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestInterval.testExploreOperationSubtraction" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -189,7 +220,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveDiv&quot;" />
+            <option value="&quot;fr.univamu.solver.TestInterval.testExploreOperationSubtraction&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -200,7 +231,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.exhaustiveMul" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestSolver" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -213,7 +244,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveMul&quot;" />
+            <option value="&quot;fr.univamu.solver.TestSolver&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -224,61 +255,57 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.exhaustiveSub" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="gl-solver [check]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
+        <option name="scriptParameters" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.exhaustiveSub&quot;" />
+            <option value="check" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
+      <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.testExploreOperationDivision" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="gl-solver [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
+        <option name="scriptParameters" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testExploreOperationDivision&quot;" />
+            <option value="test" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
+      <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.TestInterval.exhaustiveDiv" />
-        <item itemvalue="Gradle.TestInterval.exhaustiveMul" />
-        <item itemvalue="Gradle.TestInterval.exhaustiveSub" />
-        <item itemvalue="Gradle.TestInterval.exhaustiveAdd" />
-        <item itemvalue="Gradle.TestInterval.testExploreOperationDivision" />
+        <item itemvalue="Gradle.TestSolver" />
+        <item itemvalue="Gradle.TestInterval" />
+        <item itemvalue="Gradle.gl-solver [test]" />
+        <item itemvalue="Gradle.gl-solver [check]" />
+        <item itemvalue="Gradle.TestInterval.testExploreOperationSubtraction" />
       </list>
     </recent_temporary>
   </component>
@@ -352,6 +379,7 @@
       <workItem from="1759303430167" duration="1931000" />
       <workItem from="1759308516070" duration="4984000" />
       <workItem from="1760708761455" duration="17101000" />
+      <workItem from="1760958335416" duration="10169000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
