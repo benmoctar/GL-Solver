@@ -1,4 +1,8 @@
 package fr.univamu.solver;
 
-public record Problem() {
-}
+import java.util.List;
+
+public record Problem(
+        List<Variable> variables,
+        List<Constraint> constraints
+) {}

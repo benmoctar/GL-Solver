@@ -3,26 +3,28 @@ package fr.univamu.solver;
 import java.util.LinkedList;
 import java.util.List;
 
-
 public class Solver implements ISolver {
 
     private static final int CHECK_INTERVALS_STRATEGY = 1;
     private static final int REDUCE_AND_CHECK_INTERVALS_STRATEGY = 2;
 
-    private final List<Constraint> constraints = new LinkedList<>();
-    private final List<Variable> variables = new LinkedList<>();
+    private final ProblemBuilder builder = new ProblemBuilder();
+    private Problem problem;
+
     private int strategy = CHECK_INTERVALS_STRATEGY;
 
     private long solutionsCounter = 0;
     private long nodesCounter = 0;
-    private long maxNodes = 1000_000_000L;
+    private long maxNodes = 1_000_000_000L;
     private boolean verbose = true;
     private boolean modified = false;
 
+    // --- Configuration de la strategie ---
     public void reduceAndCheckIntervalsStrategy() {
         strategy = REDUCE_AND_CHECK_INTERVALS_STRATEGY;
     }
 
+    // --- Verification des contraintes ---
     private boolean checkAddConstraintIntervalsStrategy(Constraint c) {
         return c.var1().add(c.var2()).inter(c.result()).isNotEmpty();
     }
@@ -38,7 +40,7 @@ public class Solver implements ISolver {
     private boolean checkDiffConstraintIntervalsStrategy(Constraint c) {
         var result = c.result();
         var ko = result.equals(c.var1()) && result.isOneValue();
-        return (!ko);
+        return !ko;
     }
 
     private boolean checkConstraintIntervalsStrategy(Constraint c) {
@@ -51,6 +53,7 @@ public class Solver implements ISolver {
         };
     }
 
+    // --- Reduction des contraintes ---
     private void reduceAddConstraint(Constraint c) {
         modified = c.result().reduce(c.var1().add(c.var2())) || modified;
         modified = c.var1().reduce(c.result().sub(c.var2())) || modified;
@@ -67,32 +70,29 @@ public class Solver implements ISolver {
 
     private void reduce(Constraint c) {
         switch (c.type()) {
-            case '+':
-                reduceAddConstraint(c);
-                break;
-            case '*':
-                reduceMulConstraint(c);
-                break;
+            case '+' -> reduceAddConstraint(c);
+            case '*' -> reduceMulConstraint(c);
         }
     }
 
     private void reduce() {
         if (verbose) {
             System.out.println("Variables before reduction:");
-            variables.forEach(System.out::println);
+            problem.variables().forEach(System.out::println);
         }
 
         do {
             modified = false;
-            constraints.forEach(this::reduce);
+            problem.constraints().forEach(this::reduce);
         } while (modified);
 
         if (verbose) {
             System.out.println("Variables after reduction:");
-            variables.forEach(System.out::println);
+            problem.variables().forEach(System.out::println);
         }
     }
 
+    // --- Verification des contraintes ---
     private boolean checkConstraint(Constraint c) {
         return switch (strategy) {
             case CHECK_INTERVALS_STRATEGY, REDUCE_AND_CHECK_INTERVALS_STRATEGY -> checkConstraintIntervalsStrategy(c);
@@ -101,7 +101,7 @@ public class Solver implements ISolver {
     }
 
     private boolean checkConstraints() {
-        for (Constraint c : constraints) {
+        for (Constraint c : problem.constraints()) {
             if (!checkConstraint(c)) {
                 return false;
             }
@@ -109,19 +109,19 @@ public class Solver implements ISolver {
         return true;
     }
 
+    // --- Recherche de variables ---
     private Variable findVariable() {
         Variable best = null;
-        for (Variable v : variables) {
+        for (Variable v : problem.variables()) {
             if (v.isOneValue()) continue;
-            if (best == null) {
-                best = v;
-            } else if (v.getSize() < best.getSize()) {
+            if (best == null || v.getSize() < best.getSize()) {
                 best = v;
             }
         }
         return best;
     }
 
+    // --- Recherche de solutions ---
     private void findSolutions() {
         if (++nodesCounter > maxNodes) {
             throw new IllegalStateException("too many nodes");
@@ -133,7 +133,7 @@ public class Solver implements ISolver {
         if (v == null) {
             solutionsCounter++;
             if (verbose) {
-                variables.stream().filter(Variable::isNamed).forEach(System.out::println);
+                problem.variables().stream().filter(Variable::isNamed).forEach(System.out::println);
                 System.out.println();
             }
             return;
@@ -142,7 +142,6 @@ public class Solver implements ISolver {
         int min = v.getMin();
         int max = v.getMax();
 
-        // Comment découper le domaine ?
         int step = 1;
         if (v.getSize() > 1000) {
             if (min < 0 && max >= 0) {
@@ -153,7 +152,6 @@ public class Solver implements ISolver {
             }
         }
 
-        // explorer le domaine
         for (int value = min; value <= max; value += step) {
             v.init(value, Math.min(value + step - 1, max));
             findSolutions();
@@ -161,38 +159,54 @@ public class Solver implements ISolver {
         v.init(min, max);
     }
 
-    private Variable newVar(int min, int max) {
-        var v = new Variable();
-        variables.add(v);
-        v.init(min, max);
-        return v;
-    }
-
-    private Variable newVar() {
-        return newVar(Variable.MIN_VALUE, Variable.MAX_VALUE);
-    }
-
+    // --- Creation de variables et contraintes ---
+    @Override
     public Variable newVar(String name, int min, int max) {
-        var v = new Variable(name);
-        v.init(min, max);
-        variables.add(v);
-        return v;
+        return builder.newVar(name, min, max);
     }
 
     public Variable newConstant(int value) {
-        return newVar(value, value);
+        return builder.newConstant(value);
     }
 
+    @Override
+    public void addAllDiffRelation(Variable... variables) {
+
+    }
+
+    private void add(Variable result, Variable a, Variable b) {
+        builder.addConstraint('+', result, a, b);
+    }
+    // Dans notre cas on exprime la soustraction comme une addition inversee
+    private void sub(Variable result, Variable a, Variable b) {
+        add(a, result, b);
+    }
+
+
+
+    private void mul(Variable result, Variable a, Variable b) {
+        builder.addConstraint('*', result, a, b);
+    }
+
+    private void div(Variable result, Variable a, Variable b) {
+        builder.addConstraint('/', result, a, b);
+    }
+
+    private void diff(Variable a, Variable b) {
+        builder.addConstraint('#', a, b, null);
+    }
+
+    // --- Relations logiques  ---
     private void eq(Variable a, Variable b) {
-        sub(newConstant(0), a, b); // 0 = A - B
+        sub(builder.newConstant(0), a, b);
     }
 
     private void gt(Variable a, Variable b) {
-        sub(newVar(1, Variable.MAX_VALUE), a, b); // Z=A-B,Z>0
+        sub(builder.newVar("Z", 1, Variable.MAX_VALUE), a, b);
     }
 
     private void get(Variable a, Variable b) {
-        sub(newVar(0, Variable.MAX_VALUE), a, b); // Z=A-B, Z>=0
+        sub(builder.newVar("Z", 0, Variable.MAX_VALUE), a, b);
     }
 
     private void lt(Variable a, Variable b) {
@@ -203,50 +217,46 @@ public class Solver implements ISolver {
         get(b, a);
     }
 
-    private void diff(Variable a, Variable b) {
-        constraints.add(new Constraint('#', a, b, null));
+    // --- Methodes publiques de relation ---
+    @Override
+    public void addRelation(Variable a, String relation, int constant) {
+        addRelation(a, relation, builder.newConstant(constant));
     }
 
-    public void addAllDiffRelation(Variable... variables) {
-        for (int i = 0; i < variables.length; i++)
-            for (int j = i + 1; j < variables.length; j++) {
-                diff(variables[i], variables[j]);
-            }
+    @Override
+    public void addRelation(Variable a, String relation, Variable b) {
+        switch (relation) {
+            case "=" -> eq(a, b);
+            case ">" -> gt(a, b);
+            case ">=" -> get(a, b);
+            case "<" -> lt(a, b);
+            case "<=" -> let(a, b);
+            case "<>" -> diff(a, b);
+            default -> throw new IllegalArgumentException("bad relation: " + relation);
+        }
     }
 
-    private void add(Variable result, Variable a, Variable b) {
-        constraints.add(new Constraint('+', result, a, b));
-    }
-
-    private void sub(Variable result, Variable a, Variable b) {
-        add(a, result, b);
-    }
-
-    private void mul(Variable result, Variable a, Variable b) {
-        constraints.add(new Constraint('*', result, a, b));
-    }
-
-    private void div(Variable result, Variable a, Variable b) {
-        constraints.add(new Constraint('/', result, a, b));
+    // --- Construction d'expressions ---
+    public Variable expression(Object... terms) {
+        var termsList = new LinkedList<>(List.of(terms));
+        var result = parseAdditionTerm(termsList);
+        if (!termsList.isEmpty()) {
+            throw new IllegalArgumentException("bad expression: " + termsList);
+        }
+        return result;
     }
 
     private Variable parseSimpleTerm(List<Object> terms) {
         var first = terms.removeFirst();
-        if (first instanceof Variable var) {
-            return var;
-        }
-        if (first instanceof Integer cst) {
-            return this.newConstant(cst);
-        }
+        if (first instanceof Variable var) return var;
+        if (first instanceof Integer cst) return builder.newConstant(cst);
         throw new IllegalArgumentException("bad expression: " + first);
     }
 
     private boolean parseToken(String token, List<Object> terms) {
-        if (!terms.isEmpty()) {
-            if (token.equals(terms.getFirst())) {
-                terms.removeFirst();
-                return true;
-            }
+        if (!terms.isEmpty() && token.equals(terms.getFirst())) {
+            terms.removeFirst();
+            return true;
         }
         return false;
     }
@@ -255,13 +265,13 @@ public class Solver implements ISolver {
         var first = parseSimpleTerm(terms);
         if (parseToken("*", terms)) {
             var second = parseMultiplicationTerm(terms);
-            var result = newVar();
+            var result = builder.newVar("TMP", Variable.MIN_VALUE, Variable.MAX_VALUE);
             mul(result, first, second);
             return result;
         }
         if (parseToken("/", terms)) {
             var second = parseMultiplicationTerm(terms);
-            var result = newVar();
+            var result = builder.newVar("TMP", Variable.MIN_VALUE, Variable.MAX_VALUE);
             div(result, first, second);
             return result;
         }
@@ -272,59 +282,26 @@ public class Solver implements ISolver {
         var first = parseMultiplicationTerm(terms);
         if (parseToken("+", terms)) {
             var second = parseAdditionTerm(terms);
-            var result = newVar();
+            var result = builder.newVar("TMP", Variable.MIN_VALUE, Variable.MAX_VALUE);
             add(result, first, second);
             return result;
         }
         if (parseToken("-", terms)) {
             var second = parseAdditionTerm(terms);
-            var result = newVar();
-            add(first, result, second);
+            var result = builder.newVar("TMP", Variable.MIN_VALUE, Variable.MAX_VALUE);
+            sub(result, first, second);
             return result;
         }
         return first;
     }
 
-    public void addRelation(Variable a, String relation, int constant) {
-        addRelation(a, relation, newConstant(constant));
-    }
-
-    public void addRelation(Variable a, String relation, Variable b) {
-        switch (relation) {
-            case "=":
-                eq(a, b);
-                return;
-            case ">":
-                gt(a, b);
-                return;
-            case ">=":
-                get(a, b);
-                return;
-            case "<":
-                lt(a, b);
-                return;
-            case "<=":
-                let(a, b);
-                return;
-            case "<>":
-                diff(a, b);
-                return;
-        }
-        throw new IllegalArgumentException("bad relation: " + relation);
-    }
-
-    public Variable expression(Object... terms) {
-        var termsList = new LinkedList<>(List.of(terms));
-        var result = parseAdditionTerm(termsList);
-        if (!termsList.isEmpty()) {
-            throw new IllegalArgumentException("bad expression: " + termsList);
-        }
-        return result;
-    }
-
+    // --- Resolution ---
+    @Override
     public long solve() {
+        this.problem = builder.build();
         this.solutionsCounter = 0;
         this.nodesCounter = 0;
+
         if (strategy == REDUCE_AND_CHECK_INTERVALS_STRATEGY) {
             reduce();
         }
@@ -332,6 +309,7 @@ public class Solver implements ISolver {
         return solutionsCounter;
     }
 
+    // --- Accesseurs ---
     public long getNodesCounter() {
         return nodesCounter;
     }
@@ -343,6 +321,4 @@ public class Solver implements ISolver {
     public void setVerbose(boolean verbose) {
         this.verbose = verbose;
     }
-
 }
-

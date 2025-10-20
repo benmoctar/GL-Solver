@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives">
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Constraint.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" afterDir="false" />
+    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T">
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestProblemBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestInterval.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestInterval.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,8 +56,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
-        <option value="Class" />
         <option value="Record" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -140,6 +140,7 @@
     "Gradle.TestPrivateSolver.testOptimization.executor": "Run",
     "Gradle.TestPrivateSolver.testPrivateSolver.executor": "Run",
     "Gradle.TestPrivateSolver.testReduction.executor": "Run",
+    "Gradle.TestProblemBuilder.executor": "Run",
     "Gradle.TestSolver.executor": "Run",
     "Gradle.TestSolver.sixFoisLuiEgalEux.executor": "Run",
     "Gradle.TestSolver.testABC.executor": "Run",
@@ -207,7 +208,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestInterval.testExploreOperationSubtraction" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestProblemBuilder" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -220,7 +221,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval.testExploreOperationSubtraction&quot;" />
+            <option value="&quot;fr.univamu.solver.TestProblemBuilder&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -302,10 +303,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.TestSolver" />
+        <item itemvalue="Gradle.TestProblemBuilder" />
         <item itemvalue="Gradle.TestInterval" />
         <item itemvalue="Gradle.gl-solver [test]" />
         <item itemvalue="Gradle.gl-solver [check]" />
-        <item itemvalue="Gradle.TestInterval.testExploreOperationSubtraction" />
       </list>
     </recent_temporary>
   </component>
@@ -379,7 +380,7 @@
       <workItem from="1759303430167" duration="1931000" />
       <workItem from="1759308516070" duration="4984000" />
       <workItem from="1760708761455" duration="17101000" />
-      <workItem from="1760958335416" duration="10169000" />
+      <workItem from="1760958335416" duration="14851000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
@@ -469,7 +470,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760823184096</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="Ajout de constraint.java, Problem.java, modification de Solver.java et de TestInterval.java">
+      <option name="closed" value="true" />
+      <created>1760969140058</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1760969140058</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -482,6 +491,8 @@
     <MESSAGE value="Version 2025" />
     <MESSAGE value="Ajout du test sixFoisLuiEgalEux (6*LUI=EUX)" />
     <MESSAGE value="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives" />
-    <option name="LAST_COMMIT_MESSAGE" value="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives" />
+    <MESSAGE value="Ajout de constraint.java, Problem.java, modification de Solver.java et de TestInterval.java" />
+    <MESSAGE value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T" />
+    <option name="LAST_COMMIT_MESSAGE" value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T" />
   </component>
 </project>
