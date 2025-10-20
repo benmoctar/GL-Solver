@@ -220,8 +220,42 @@ public class Solver implements ISolver {
     // --- Methodes publiques de relation ---
     @Override
     public void addRelation(Variable a, String relation, int constant) {
-        addRelation(a, relation, builder.newConstant(constant));
+        switch (relation) {
+            case "=":
+                // X = 10, on fixe directement la valeur
+                a.init(constant, constant);
+                return;
+
+            case ">":
+                // X > 10, domaine reduit a [11, max]
+                a.init(Math.max(a.getMin(), constant + 1), a.getMax());
+                return;
+
+            case ">=":
+                // X >= 10, domaine reduit a [10, max]
+                a.init(Math.max(a.getMin(), constant), a.getMax());
+                return;
+
+            case "<":
+                // X < 10, domaine reduit a [min, 9]
+                a.init(a.getMin(), Math.min(a.getMax(), constant - 1));
+                return;
+
+            case "<=":
+                // X <= 10, domaine reduit a [min, 10]
+                a.init(a.getMin(), Math.min(a.getMax(), constant));
+                return;
+
+            case "<>":
+                // Cas particulier : X <> 10, on garde la contrainte
+                diff(a, newConstant(constant));
+                return;
+
+            default:
+                throw new IllegalArgumentException("bad relation: " + relation);
+        }
     }
+
 
     @Override
     public void addRelation(Variable a, String relation, Variable b) {

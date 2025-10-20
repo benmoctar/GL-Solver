@@ -157,4 +157,21 @@ public class TestSolver {
 
     }
 
+    @Test
+    public void testRelationWithConstantReduction() {
+        ISolver solver = new Solver();
+        var x = solver.newVar("X", 0, 20);
+
+        solver.addRelation(x, ">", 10);
+        assertEquals(11, x.getMin());
+        assertEquals(20, x.getMax());
+        assertEquals(10, solver.solve(), "10 solutions possibles");
+
+        solver.addRelation(x, "<", 15);
+        assertEquals(11, x.getMin());
+        assertEquals(14, x.getMax());
+        assertEquals(4, solver.solve(), "4 solutions possibles");
+    }
+
+
 }

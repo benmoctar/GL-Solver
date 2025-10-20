@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T">
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestProblemBuilder.java" afterDir="false" />
+    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder, la class Problem c'est un record elle est immuable et adaptation de Solver pourqu'elle delegue les taches de construction a ProblemBuilder et enfin le TestProblemBuilder">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestProblemBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestProblemBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestSolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestSolver.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -141,10 +141,12 @@
     "Gradle.TestPrivateSolver.testPrivateSolver.executor": "Run",
     "Gradle.TestPrivateSolver.testReduction.executor": "Run",
     "Gradle.TestProblemBuilder.executor": "Run",
+    "Gradle.TestProblemBuilder.testSimplifyExpressionWithConstant.executor": "Run",
     "Gradle.TestSolver.executor": "Run",
     "Gradle.TestSolver.sixFoisLuiEgalEux.executor": "Run",
     "Gradle.TestSolver.testABC.executor": "Run",
     "Gradle.TestSolver.testConstraintMul2025.executor": "Run",
+    "Gradle.TestSolver.testRelationWithConstantReduction.executor": "Run",
     "Gradle.Tests in 'GL-Solver'.executor": "Run",
     "Gradle.Tests in 'fr.univamu.solver'.executor": "Run",
     "Gradle.gl-solver [check].executor": "Run",
@@ -183,7 +185,7 @@
       <recent name="fr.univamu.xxxx" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.TestSolver">
+  <component name="RunManager" selected="Gradle.TestProblemBuilder">
     <configuration name="TestInterval" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -232,6 +234,30 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="TestProblemBuilder.testSimplifyExpressionWithConstant" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;fr.univamu.solver.TestProblemBuilder.testSimplifyExpressionWithConstant&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="TestSolver" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -256,57 +282,37 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="gl-solver [check]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestSolver.testRelationWithConstantReduction" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
         <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
+        <option name="scriptParameters" value="" />
         <option name="taskDescriptions">
           <list />
         </option>
         <option name="taskNames">
           <list>
-            <option value="check" />
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;fr.univamu.solver.TestSolver.testRelationWithConstantReduction&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
       </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
       <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
       <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="gl-solver [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="test" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
+      <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.TestSolver" />
         <item itemvalue="Gradle.TestProblemBuilder" />
         <item itemvalue="Gradle.TestInterval" />
-        <item itemvalue="Gradle.gl-solver [test]" />
-        <item itemvalue="Gradle.gl-solver [check]" />
+        <item itemvalue="Gradle.TestSolver" />
+        <item itemvalue="Gradle.TestSolver.testRelationWithConstantReduction" />
+        <item itemvalue="Gradle.TestProblemBuilder.testSimplifyExpressionWithConstant" />
       </list>
     </recent_temporary>
   </component>
@@ -380,7 +386,7 @@
       <workItem from="1759303430167" duration="1931000" />
       <workItem from="1759308516070" duration="4984000" />
       <workItem from="1760708761455" duration="17101000" />
-      <workItem from="1760958335416" duration="14851000" />
+      <workItem from="1760958335416" duration="18391000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
@@ -478,7 +484,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760969140058</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder, la class Problem c'est un record elle est immuable et adaptation de Solver pourqu'elle delegue les taches de construction a ProblemBuilder et enfin le TestProblemBuilder">
+      <option name="closed" value="true" />
+      <created>1760974521939</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1760974521939</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -493,6 +507,7 @@
     <MESSAGE value="ajout de exploreOperation, buildAllNotEmptyIntervals, testBiOperation, les tests testExploreOperationAddition,testExploreOperationDivision et les tests exhaustives" />
     <MESSAGE value="Ajout de constraint.java, Problem.java, modification de Solver.java et de TestInterval.java" />
     <MESSAGE value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T" />
-    <option name="LAST_COMMIT_MESSAGE" value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder.java, la class Problem.java c'est un record elle est immuable et adaptation de Solver.java pourqu'elle delegue les taches de construction a ProblemBuilder.java et enfin le T" />
+    <MESSAGE value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder, la class Problem c'est un record elle est immuable et adaptation de Solver pourqu'elle delegue les taches de construction a ProblemBuilder et enfin le TestProblemBuilder" />
+    <option name="LAST_COMMIT_MESSAGE" value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder, la class Problem c'est un record elle est immuable et adaptation de Solver pourqu'elle delegue les taches de construction a ProblemBuilder et enfin le TestProblemBuilder" />
   </component>
 </project>

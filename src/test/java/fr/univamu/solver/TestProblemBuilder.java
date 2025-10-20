@@ -20,7 +20,7 @@ public class TestProblemBuilder {
         // Ajout d'une contrainte : A + B = C
         builder.addConstraint('+', c, a, b);
 
-        // Construction du problème
+        // Construction du probleme
         Problem problem = builder.build();
 
         // Verifications sur les variables
@@ -52,7 +52,7 @@ public class TestProblemBuilder {
 
         Problem problem = builder.build();
 
-        assertEquals(3, problem.constraints().size(), "Trois contraintes doivent être enregistrees");
+        assertEquals(3, problem.constraints().size(), "Trois contraintes doivent etre enregistrees");
         assertEquals(3, problem.variables().size(), "Trois variables doivent etre enregistrees");
     }
 
@@ -65,4 +65,33 @@ public class TestProblemBuilder {
         assertEquals(42, constVar.getMin());
         assertEquals(42, constVar.getMax());
     }
+
+    @Test
+    void testSimplifyExpressionWithConstant() {
+        ProblemBuilder builder = new ProblemBuilder();
+        var A = builder.newVar("A", 0, 9);
+        var B = builder.newVar("B", 0, 9);
+
+        // Simulation : A + 2 = B
+        var two = builder.newConstant(2);
+        var tmp = builder.newVar();
+        builder.addConstraint('+', tmp, A, two);
+
+        // TMP = B  (via addition avec 0 : TMP = 0 + B)
+        var zero = builder.newConstant(0);
+        builder.addConstraint('+', tmp, zero, B);
+
+        Problem problem = builder.build();
+
+        // Verifie que la simplification a bien eu lieu
+        assertEquals(3, problem.variables().size(), "Il ne doit rester que A, B et la constante 2");
+        assertEquals(1, problem.constraints().size(), "Une seule contrainte apres simplification");
+
+        var c = problem.constraints().get(0);
+        assertEquals('+', c.type());
+        assertEquals(B, c.result());
+        assertEquals(A, c.var1());
+        assertEquals(two, c.var2());
+    }
+
 }
