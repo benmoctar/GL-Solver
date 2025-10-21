@@ -29,6 +29,10 @@ public class Solver implements ISolver {
         return c.var1().add(c.var2()).inter(c.result()).isNotEmpty();
     }
 
+    private boolean checkSubConstraintIntervalsStrategy(Constraint c) {
+        return c.var1().sub(c.var2()).inter(c.result()).isNotEmpty();
+    }
+
     private boolean checkMulConstraintIntervalsStrategy(Constraint c) {
         return c.var1().mul(c.var2()).inter(c.result()).isNotEmpty();
     }
@@ -43,21 +47,32 @@ public class Solver implements ISolver {
         return !ko;
     }
 
+
+
     private boolean checkConstraintIntervalsStrategy(Constraint c) {
-        return switch (c.type()) {
-            case '+' -> checkAddConstraintIntervalsStrategy(c);
-            case '#' -> checkDiffConstraintIntervalsStrategy(c);
-            case '*' -> checkMulConstraintIntervalsStrategy(c);
-            case '/' -> checkDivConstraintIntervalsStrategy(c);
+        return switch (c.constraintType()) {
+            case ADD -> checkAddConstraintIntervalsStrategy(c);
+            case SUB -> checkSubConstraintIntervalsStrategy(c);
+            case MUL -> checkMulConstraintIntervalsStrategy(c);
+            case DIV -> checkDivConstraintIntervalsStrategy(c);
+            case DIFF -> checkDiffConstraintIntervalsStrategy(c);
             default -> throw new IllegalArgumentException("bad constraint: " + c);
         };
     }
+
+
 
     // --- Reduction des contraintes ---
     private void reduceAddConstraint(Constraint c) {
         modified = c.result().reduce(c.var1().add(c.var2())) || modified;
         modified = c.var1().reduce(c.result().sub(c.var2())) || modified;
         modified = c.var2().reduce(c.result().sub(c.var1())) || modified;
+    }
+
+    private void reduceSubConstraint(Constraint c) {
+        modified = c.result().reduce(c.var1().sub(c.var2())) || modified;
+        modified = c.var1().reduce(c.result().add(c.var2())) || modified;
+        modified = c.var2().reduce(c.var1().sub(c.result())) || modified;
     }
 
     private void reduceMulConstraint(Constraint c) {
@@ -69,9 +84,13 @@ public class Solver implements ISolver {
     }
 
     private void reduce(Constraint c) {
-        switch (c.type()) {
-            case '+' -> reduceAddConstraint(c);
-            case '*' -> reduceMulConstraint(c);
+        switch (c.constraintType()) {
+            case ADD -> reduceAddConstraint(c);
+            case SUB -> reduceSubConstraint(c);
+            case MUL -> reduceMulConstraint(c);
+            default -> {
+                // autres types : pas de réduction à ce stade
+            }
         }
     }
 
@@ -171,29 +190,26 @@ public class Solver implements ISolver {
 
     @Override
     public void addAllDiffRelation(Variable... variables) {
-
     }
 
     private void add(Variable result, Variable a, Variable b) {
-        builder.addConstraint('+', result, a, b);
+        builder.addConstraint(ConstraintType.ADD, result, a, b);
     }
-    // Dans notre cas on exprime la soustraction comme une addition inversee
+
     private void sub(Variable result, Variable a, Variable b) {
-        add(a, result, b);
+        builder.addConstraint(ConstraintType.SUB, result, a, b);
     }
-
-
 
     private void mul(Variable result, Variable a, Variable b) {
-        builder.addConstraint('*', result, a, b);
+        builder.addConstraint(ConstraintType.MUL, result, a, b);
     }
 
     private void div(Variable result, Variable a, Variable b) {
-        builder.addConstraint('/', result, a, b);
+        builder.addConstraint(ConstraintType.DIV, result, a, b);
     }
 
     private void diff(Variable a, Variable b) {
-        builder.addConstraint('#', a, b, null);
+        builder.addConstraint(ConstraintType.DIFF, a, b, null);
     }
 
     // --- Relations logiques  ---
@@ -221,41 +237,15 @@ public class Solver implements ISolver {
     @Override
     public void addRelation(Variable a, String relation, int constant) {
         switch (relation) {
-            case "=":
-                // X = 10, on fixe directement la valeur
-                a.init(constant, constant);
-                return;
-
-            case ">":
-                // X > 10, domaine reduit a [11, max]
-                a.init(Math.max(a.getMin(), constant + 1), a.getMax());
-                return;
-
-            case ">=":
-                // X >= 10, domaine reduit a [10, max]
-                a.init(Math.max(a.getMin(), constant), a.getMax());
-                return;
-
-            case "<":
-                // X < 10, domaine reduit a [min, 9]
-                a.init(a.getMin(), Math.min(a.getMax(), constant - 1));
-                return;
-
-            case "<=":
-                // X <= 10, domaine reduit a [min, 10]
-                a.init(a.getMin(), Math.min(a.getMax(), constant));
-                return;
-
-            case "<>":
-                // Cas particulier : X <> 10, on garde la contrainte
-                diff(a, newConstant(constant));
-                return;
-
-            default:
-                throw new IllegalArgumentException("bad relation: " + relation);
+            case "=" -> a.init(constant, constant);
+            case ">" -> a.init(Math.max(a.getMin(), constant + 1), a.getMax());
+            case ">=" -> a.init(Math.max(a.getMin(), constant), a.getMax());
+            case "<" -> a.init(a.getMin(), Math.min(a.getMax(), constant - 1));
+            case "<=" -> a.init(a.getMin(), Math.min(a.getMax(), constant));
+            case "<>" -> diff(a, newConstant(constant));
+            default -> throw new IllegalArgumentException("bad relation: " + relation);
         }
     }
-
 
     @Override
     public void addRelation(Variable a, String relation, Variable b) {

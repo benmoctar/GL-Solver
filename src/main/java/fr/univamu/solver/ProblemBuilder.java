@@ -3,11 +3,15 @@ package fr.univamu.solver;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.HashSet;
 
 public class ProblemBuilder {
 
     private final List<Variable> variables = new LinkedList<>();
     private final List<Constraint> constraints = new LinkedList<>();
+
+    // Creation des variables
+
 
     public Variable newVar(String name, int min, int max) {
         var v = new Variable(name);
@@ -23,7 +27,6 @@ public class ProblemBuilder {
         return v;
     }
 
-
     public Variable newVar() {
         var v = new Variable();
         v.init(Variable.MIN_VALUE, Variable.MAX_VALUE);
@@ -32,15 +35,29 @@ public class ProblemBuilder {
     }
 
 
+    // Ajout de contraintes
 
-    public void addConstraint(char type, Variable result, Variable var1, Variable var2) {
+
+
+    public void addConstraint(ConstraintType type, Variable result, Variable var1, Variable var2) {
         constraints.add(new Constraint(type, result, var1, var2));
     }
+
+    public void addConstraint(char type, Variable result, Variable var1, Variable var2) {
+        constraints.add(new Constraint(ConstraintType.fromChar(type), result, var1, var2));
+    }
+
+    // Construction finale du probleme
+
 
     public Problem build() {
         simplifyTemporaryVariables();
         return new Problem(new ArrayList<>(variables), new ArrayList<>(constraints));
     }
+
+
+    // Methodes utilitaires
+
 
     private boolean isZeroConst(Variable v) {
         return v != null && v.isOneValue() && v.getMin() == 0;
@@ -54,7 +71,7 @@ public class ProblemBuilder {
     }
 
     private void removeUnreferencedAnonymousVariables() {
-        var referenced = new java.util.HashSet<Variable>();
+        var referenced = new HashSet<Variable>();
         for (var c : constraints) {
             if (c.result() != null) referenced.add(c.result());
             if (c.var1() != null) referenced.add(c.var1());
@@ -62,6 +79,10 @@ public class ProblemBuilder {
         }
         variables.removeIf(v -> !v.isNamed() && !referenced.contains(v));
     }
+
+
+    // Simplification des variables temporaires
+
 
     private void simplifyTemporaryVariables() {
         boolean changed;
@@ -72,7 +93,7 @@ public class ProblemBuilder {
                 var c = constraints.get(i);
 
                 // Cherche une contrainte d’alias : TMP = 0 + B ou TMP = B + 0
-                if (c.type() == '+' && c.result() != null && !c.result().isNamed()) {
+                if (c.constraintType() == ConstraintType.ADD && c.result() != null && !c.result().isNamed()) {
                     Variable tmp = c.result();
                     Variable replacement = null;
 
@@ -99,7 +120,5 @@ public class ProblemBuilder {
             }
         } while (changed);
     }
-
-
 
 }
