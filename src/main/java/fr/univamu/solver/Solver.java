@@ -7,6 +7,7 @@ public class Solver implements ISolver {
 
     private static final int CHECK_INTERVALS_STRATEGY = 1;
     private static final int REDUCE_AND_CHECK_INTERVALS_STRATEGY = 2;
+    private final Solutions solutions = new Solutions();
 
     private final ProblemBuilder builder = new ProblemBuilder();
     private Problem problem;
@@ -145,14 +146,22 @@ public class Solver implements ISolver {
         if (++nodesCounter > maxNodes) {
             throw new IllegalStateException("too many nodes");
         }
+
         if (!checkConstraints()) {
             return;
         }
+
         var v = findVariable();
         if (v == null) {
+
             solutionsCounter++;
+            solutions.addSolution(problem.variables());
+
             if (verbose) {
-                problem.variables().stream().filter(Variable::isNamed).forEach(System.out::println);
+                System.out.println("Solution " + solutionsCounter + " :");
+                problem.variables().stream()
+                        .filter(Variable::isNamed)
+                        .forEach(System.out::println);
                 System.out.println();
             }
             return;
@@ -177,6 +186,7 @@ public class Solver implements ISolver {
         }
         v.init(min, max);
     }
+
 
     // --- Creation de variables et contraintes ---
     @Override
@@ -325,11 +335,16 @@ public class Solver implements ISolver {
         this.problem = builder.build();
         this.solutionsCounter = 0;
         this.nodesCounter = 0;
+        this.solutions.clear();
 
         if (strategy == REDUCE_AND_CHECK_INTERVALS_STRATEGY) {
             reduce();
         }
         findSolutions();
+
+        if (verbose) {
+            System.out.println("Nombre total de solutions trouvees : " + solutions.count());
+        }
         return solutionsCounter;
     }
 
@@ -345,4 +360,8 @@ public class Solver implements ISolver {
     public void setVerbose(boolean verbose) {
         this.verbose = verbose;
     }
+    public Solutions getSolutions() {
+        return solutions;
+    }
+
 }

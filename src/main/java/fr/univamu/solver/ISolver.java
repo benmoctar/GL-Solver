@@ -107,4 +107,12 @@ public interface ISolver {
      * @param verbose true to enable detailed logs, false to disable.
      */
     void setVerbose(boolean verbose);
+    /**
+     * Returns the set of solutions found by the solver.
+     * Each solution is represented as a collection of variable assignments.
+     *
+     * @return the {@link Solutions} instance containing all solutions.
+     */
+    Solutions getSolutions();
+
 }
