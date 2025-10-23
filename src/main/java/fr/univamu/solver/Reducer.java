@@ -97,4 +97,24 @@ public class Reducer {
         }
     }
 
+    // --- Réduction ciblee : a partir d'une variable modifiee ---
+    public void reduceVariable(Variable v) {
+        if (v == null || v.isEmpty()) return;
+
+        var relatedConstraints = problem.varToConstraints().get(v);
+        if (relatedConstraints == null) return;
+
+        modified = false;
+        for (Constraint c : relatedConstraints) {
+            reduceConstraint(c);
+        }
+
+        // Si des changements ont eu lieu, relancer recursivement
+        if (modified) {
+            for (Constraint c : relatedConstraints) {
+                reduceConstraint(c);
+            }
+        }
+    }
+
 }

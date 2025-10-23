@@ -85,8 +85,10 @@ public class Solver implements ISolver {
 
 
         for (int value = min; value <= max; value += step) {
+            strategy.backup(problem);
             v.init(value, Math.min(value + step - 1, max));
             findSolutions();
+            strategy.restore();
         }
 
         v.init(min, max);
@@ -244,6 +246,9 @@ public class Solver implements ISolver {
         this.nodesCounter = 0;
         this.reducer = new Reducer(problem);
 
+        for (Variable v : problem.variables()) {
+            v.setObserver(reducer::reduceVariable);
+        }
 
         // Appel de la stratégie avant la recherche
         if (!strategy.before(problem)) {
@@ -277,6 +282,8 @@ public class Solver implements ISolver {
     public Reducer getReducer() {
         return reducer;
     }
-
+    public void alwaysReduceStrategy() {
+        strategy = new AlwaysReduceStrategy(this);
+    }
 
 }

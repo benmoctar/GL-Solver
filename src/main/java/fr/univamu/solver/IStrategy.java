@@ -22,4 +22,7 @@ public interface IStrategy {
      * Vérification après chaque exploration d’un domaine.
      */
     boolean check(Checker checker);
+
+    default void backup(Problem problem) {}
+    default void restore() {}
 }

@@ -23,6 +23,7 @@ public class ProblemBuilder {
     private void addLink(Variable v, Constraint c) {
         if (v == null) return;
         varToConstraints.computeIfAbsent(v, k -> new ArrayList<>()).add(c);
+        v.addConstraint(c);
     }
 
     // Creation des variables

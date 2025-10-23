@@ -4,7 +4,19 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Isolation de la phase de verification, Gestion des strategies, reduction d'intervalles" />
+    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Isolation de la phase de verification, Gestion des strategies, reduction d'intervalles">
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/AlwaysReduceStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Backup.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestAlwaysReduceStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestCompareStrategies.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestReducerReactive.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/IStrategy.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/IStrategy.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Reducer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Reducer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Variable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Variable.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -69,12 +81,12 @@
     }
   }
 }</component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "https://etulab.univ-amu.fr/b25025923/gl-solver.git",
-    "second": "0293158a-50ac-4a52-8243-abe440086410"
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://etulab.univ-amu.fr/b25025923/gl-solver.git&quot;,
+    &quot;second&quot;: &quot;0293158a-50ac-4a52-8243-abe440086410&quot;
   }
-}]]></component>
+}</component>
   <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="$USER_HOME$/.gradle/wrapper/dists/gradle-9.1.0-bin/9agqghryom9wkf8r80qlhnts3/gradle-9.1.0" javaHome="/usr/lib/jvm/java-1.21.0-openjdk-amd64" gradleVersion="9.1.0" />
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
@@ -107,7 +119,9 @@
     "Gradle.PrivateTestSolver.testQueens8.executor": "Run",
     "Gradle.PrivateTestSolver.testReduction.executor": "Run",
     "Gradle.TestAllDiff.test.executor": "Run",
+    "Gradle.TestAlwaysReduceStrategy.executor": "Run",
     "Gradle.TestChecker.executor": "Run",
+    "Gradle.TestCompareStrategies.executor": "Run",
     "Gradle.TestInterval.executor": "Run",
     "Gradle.TestInterval.exhaustiveAdd.executor": "Run",
     "Gradle.TestInterval.exhaustiveDiv.executor": "Run",
@@ -139,7 +153,9 @@
     "Gradle.TestProblemBuilder.executor": "Run",
     "Gradle.TestProblemBuilder.testConstantVariableCreation.executor": "Run",
     "Gradle.TestProblemBuilder.testSimplifyExpressionWithConstant.executor": "Run",
+    "Gradle.TestQueens.executor": "Run",
     "Gradle.TestReducer.executor": "Run",
+    "Gradle.TestReducerReactive.executor": "Run",
     "Gradle.TestSolver.executor": "Run",
     "Gradle.TestSolver.sixFoisLuiEgalEux.executor": "Run",
     "Gradle.TestSolver.testABC.executor": "Run",
@@ -183,8 +199,8 @@
       <recent name="fr.univamu.xxxx" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.TestInterval">
-    <configuration name="TestChecker" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.gl-solver [test]">
+    <configuration name="TestCompareStrategies" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -197,31 +213,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestChecker&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="TestInterval" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestInterval&quot;" />
+            <option value="&quot;fr.univamu.solver.TestCompareStrategies&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -256,7 +248,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestReducer" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestQueens" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -269,7 +261,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestReducer&quot;" />
+            <option value="&quot;fr.univamu.solver.TestQueens&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -304,13 +296,35 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="gl-solver [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="test" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.TestInterval" />
-        <item itemvalue="Gradle.TestChecker" />
-        <item itemvalue="Gradle.TestProblemBuilder" />
+        <item itemvalue="Gradle.gl-solver [test]" />
         <item itemvalue="Gradle.TestSolver" />
-        <item itemvalue="Gradle.TestReducer" />
+        <item itemvalue="Gradle.TestQueens" />
+        <item itemvalue="Gradle.TestCompareStrategies" />
+        <item itemvalue="Gradle.TestProblemBuilder" />
       </list>
     </recent_temporary>
   </component>
@@ -385,7 +399,8 @@
       <workItem from="1759308516070" duration="4984000" />
       <workItem from="1760708761455" duration="17101000" />
       <workItem from="1760958335416" duration="36877000" />
-      <workItem from="1761158172843" duration="14666000" />
+      <workItem from="1761158172843" duration="15126000" />
+      <workItem from="1761210617580" duration="10228000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
@@ -523,7 +538,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761180204080</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="Isolation de la phase de verification, Gestion des strategies, reduction d'intervalles">
+      <option name="closed" value="true" />
+      <created>1761180323211</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1761180323211</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
