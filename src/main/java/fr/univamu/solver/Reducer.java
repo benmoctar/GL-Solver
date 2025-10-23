@@ -58,41 +58,59 @@ public class Reducer {
     }
 
     private void reduceDiffConstraint(Constraint c) {
-        Variable a = c.result();
-        Variable b = c.var1();
+        // Gérer les deux conventions pour les contraintes DIFF :
+        // 1. Convention tests existants: DIFF(X, Y, null) -> result=X, var1=Y, var2=null
+        // 2. Convention addAllDiffRelation: DIFF(null, A, B) -> result=null, var1=A, var2=B
+
+        Variable a, b;
+
+        if (c.result() != null && c.var2() == null) {
+            // Convention 1 : result=X, var1=Y
+            a = c.result();
+            b = c.var1();
+        } else {
+            // Convention 2 : var1=A, var2=B
+            a = c.var1();
+            b = c.var2();
+        }
+
         if (a == null || b == null) return;
-        // Si l'un des deux domaines est vide ==> inutile d'aller plus loin
         if (a.isEmpty() || b.isEmpty()) return;
 
-        // Cas 1 : A est fixé
+        // Si A est fixée à une valeur unique
         if (a.isOneValue()) {
             int valueA = a.getMin();
-            if (b.getMin() == valueA && b.getMax() == valueA) {
-                // Cas A=[15,15], B=[15,15] ==> contradiction
-                a.init(1, 0); // vide
-                b.init(1, 0);
-            } else if (b.getMin() == valueA) {
-                // Cas A=[10,10], B=[10,11] ==> B=[11,11]
-                b.init(valueA + 1, b.getMax());
-            } else if (b.getMax() == valueA) {
-                // Cas A=[10,10], B=[9,10] ==> B=[9,9]
-                b.init(b.getMin(), valueA - 1);
+
+            // Si B est également fixé à la même valeur -> contradiction
+            if (b.isOneValue()) {
+                if (b.getMin() == valueA) {
+                    // Marquer les deux variables comme vides
+                    a.init(1, 0);
+                    b.init(1, 0);
+                    modified = true;
+                }
+            } else {
+                // B n'est pas fixé : on peut exclure valueA s'il est à l'extrémité
+                if (b.getMin() == valueA && b.getMax() > valueA) {
+                    // Exclure la borne inférieure
+                    modified = b.reduce(new Interval(valueA + 1, b.getMax())) || modified;
+                } else if (b.getMax() == valueA && b.getMin() < valueA) {
+                    // Exclure la borne supérieure
+                    modified = b.reduce(new Interval(b.getMin(), valueA - 1)) || modified;
+                }
             }
         }
 
-        // Cas 2 : B est fixe
-        if (b.isOneValue()) {
+        // Symétrique : si B est fixée
+        if (b.isOneValue() && !a.isOneValue()) {
             int valueB = b.getMin();
-            if (a.getMin() == valueB && a.getMax() == valueB) {
-                // Cas A=[15,15], B=[15,15] ==> contradiction
-                a.init(1, 0); // vide
-                b.init(1, 0);
-            } else if (a.getMin() == valueB) {
-                // Cas A=[10,20], B=[10,10] ==> A=[11,20]
-                a.init(valueB + 1, a.getMax());
-            } else if (a.getMax() == valueB) {
-                // Cas A=[10,20], B=[20,20] ==> A=[10,19]
-                a.init(a.getMin(), valueB - 1);
+
+            if (a.getMin() == valueB && a.getMax() > valueB) {
+                // Exclure la borne inférieure
+                modified = a.reduce(new Interval(valueB + 1, a.getMax())) || modified;
+            } else if (a.getMax() == valueB && a.getMin() < valueB) {
+                // Exclure la borne supérieure
+                modified = a.reduce(new Interval(a.getMin(), valueB - 1)) || modified;
             }
         }
     }

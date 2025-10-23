@@ -34,9 +34,13 @@ public class Checker {
     }
 
     private boolean checkDiffConstraintIntervalsStrategy(Constraint c) {
-        var result = c.result();
-        var ko = result.equals(c.var1()) && result.isOneValue();
-        return !ko;
+        // Pour une contrainte DIFF, var1 et var2 doivent avoir des valeurs différentes
+        // On vérifie seulement si les deux variables sont fixées à la même valeur (contradiction)
+        if (c.var1().isOneValue() && c.var2().isOneValue()) {
+            return c.var1().getMin() != c.var2().getMin();
+        }
+        // Sinon, la contrainte peut potentiellement être satisfaite
+        return true;
     }
 
     private boolean checkConstraintIntervalsStrategy(Constraint c) {

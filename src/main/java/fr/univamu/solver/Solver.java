@@ -106,6 +106,11 @@ public class Solver implements ISolver {
 
     @Override
     public void addAllDiffRelation(Variable... variables) {
+        for (int i = 0; i < variables.length; i++) {
+            for (int j = i + 1; j < variables.length; j++) {
+                builder.addConstraint(ConstraintType.DIFF, null, variables[i], variables[j]);
+            }
+        }
     }
 
     private void add(Variable result, Variable a, Variable b) {
@@ -125,7 +130,7 @@ public class Solver implements ISolver {
     }
 
     private void diff(Variable a, Variable b) {
-        builder.addConstraint(ConstraintType.DIFF, a, b, null);
+        builder.addConstraint(ConstraintType.DIFF, null, a, b);
     }
 
     // --- Relations logiques  ---

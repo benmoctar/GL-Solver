@@ -88,6 +88,11 @@ public interface ISolver {
     void reduceAndCheckIntervalsStrategy();
 
     /**
+     * Enables a strategy that always reduces variable domains.
+     */
+    void alwaysReduceStrategy();
+
+    /**
      * Returns the number of search nodes explored so far.
      *
      * @return the number of nodes explored.
