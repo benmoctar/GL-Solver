@@ -5,129 +5,30 @@ import java.util.List;
 
 public class Solver implements ISolver {
 
-    private static final int CHECK_INTERVALS_STRATEGY = 1;
-    private static final int REDUCE_AND_CHECK_INTERVALS_STRATEGY = 2;
+    //public static final int CHECK_INTERVALS_STRATEGY = 1;
+    //public static final int REDUCE_AND_CHECK_INTERVALS_STRATEGY = 2;
     private final Solutions solutions = new Solutions();
+    private IStrategy strategy = new DefaultStrategy();
 
     private final ProblemBuilder builder = new ProblemBuilder();
     private Problem problem;
+    private Checker checker;
 
-    private int strategy = CHECK_INTERVALS_STRATEGY;
+    //private int strategy = CHECK_INTERVALS_STRATEGY;
 
     private long solutionsCounter = 0;
     private long nodesCounter = 0;
     private long maxNodes = 1_000_000_000L;
     private boolean verbose = true;
     private boolean modified = false;
+    private Reducer reducer;
 
-    // --- Configuration de la strategie ---
+
+    @Override
     public void reduceAndCheckIntervalsStrategy() {
-        strategy = REDUCE_AND_CHECK_INTERVALS_STRATEGY;
+        this.strategy = new ReduceAndCheckIntervalsStrategy(this);
     }
 
-    // --- Verification des contraintes ---
-    private boolean checkAddConstraintIntervalsStrategy(Constraint c) {
-        return c.var1().add(c.var2()).inter(c.result()).isNotEmpty();
-    }
-
-    private boolean checkSubConstraintIntervalsStrategy(Constraint c) {
-        return c.var1().sub(c.var2()).inter(c.result()).isNotEmpty();
-    }
-
-    private boolean checkMulConstraintIntervalsStrategy(Constraint c) {
-        return c.var1().mul(c.var2()).inter(c.result()).isNotEmpty();
-    }
-
-    private boolean checkDivConstraintIntervalsStrategy(Constraint c) {
-        return c.var1().div(c.var2()).inter(c.result()).isNotEmpty();
-    }
-
-    private boolean checkDiffConstraintIntervalsStrategy(Constraint c) {
-        var result = c.result();
-        var ko = result.equals(c.var1()) && result.isOneValue();
-        return !ko;
-    }
-
-
-
-    private boolean checkConstraintIntervalsStrategy(Constraint c) {
-        return switch (c.constraintType()) {
-            case ADD -> checkAddConstraintIntervalsStrategy(c);
-            case SUB -> checkSubConstraintIntervalsStrategy(c);
-            case MUL -> checkMulConstraintIntervalsStrategy(c);
-            case DIV -> checkDivConstraintIntervalsStrategy(c);
-            case DIFF -> checkDiffConstraintIntervalsStrategy(c);
-            default -> throw new IllegalArgumentException("bad constraint: " + c);
-        };
-    }
-
-
-
-    // --- Reduction des contraintes ---
-    private void reduceAddConstraint(Constraint c) {
-        modified = c.result().reduce(c.var1().add(c.var2())) || modified;
-        modified = c.var1().reduce(c.result().sub(c.var2())) || modified;
-        modified = c.var2().reduce(c.result().sub(c.var1())) || modified;
-    }
-
-    private void reduceSubConstraint(Constraint c) {
-        modified = c.result().reduce(c.var1().sub(c.var2())) || modified;
-        modified = c.var1().reduce(c.result().add(c.var2())) || modified;
-        modified = c.var2().reduce(c.var1().sub(c.result())) || modified;
-    }
-
-    private void reduceMulConstraint(Constraint c) {
-        for (int i = 0; i < 3; i++) {
-            modified = c.result().reduce(c.var1().mul(c.var2())) || modified;
-            modified = c.var2().reduce(c.result().inverseMul(c.var1())) || modified;
-            modified = c.var1().reduce(c.result().inverseMul(c.var2())) || modified;
-        }
-    }
-
-    private void reduce(Constraint c) {
-        switch (c.constraintType()) {
-            case ADD -> reduceAddConstraint(c);
-            case SUB -> reduceSubConstraint(c);
-            case MUL -> reduceMulConstraint(c);
-            default -> {
-                // autres types : pas de réduction à ce stade
-            }
-        }
-    }
-
-    private void reduce() {
-        if (verbose) {
-            System.out.println("Variables before reduction:");
-            problem.variables().forEach(System.out::println);
-        }
-
-        do {
-            modified = false;
-            problem.constraints().forEach(this::reduce);
-        } while (modified);
-
-        if (verbose) {
-            System.out.println("Variables after reduction:");
-            problem.variables().forEach(System.out::println);
-        }
-    }
-
-    // --- Verification des contraintes ---
-    private boolean checkConstraint(Constraint c) {
-        return switch (strategy) {
-            case CHECK_INTERVALS_STRATEGY, REDUCE_AND_CHECK_INTERVALS_STRATEGY -> checkConstraintIntervalsStrategy(c);
-            default -> throw new IllegalStateException("bad strategy: " + strategy);
-        };
-    }
-
-    private boolean checkConstraints() {
-        for (Constraint c : problem.constraints()) {
-            if (!checkConstraint(c)) {
-                return false;
-            }
-        }
-        return true;
-    }
 
     // --- Recherche de variables ---
     private Variable findVariable() {
@@ -147,11 +48,12 @@ public class Solver implements ISolver {
             throw new IllegalStateException("too many nodes");
         }
 
-        if (!checkConstraints()) {
+        if (!strategy.check(checker)) {
             return;
         }
 
-        var v = findVariable();
+        var v = strategy.chooseVariable(problem);
+
         if (v == null) {
 
             solutionsCounter++;
@@ -170,7 +72,7 @@ public class Solver implements ISolver {
         int min = v.getMin();
         int max = v.getMax();
 
-        int step = 1;
+       /* int step = 1;
         if (v.getSize() > 1000) {
             if (min < 0 && max >= 0) {
                 step = -min;
@@ -178,12 +80,15 @@ public class Solver implements ISolver {
                 int mid = (min + max) / 2;
                 step = (1 + mid - min);
             }
-        }
+        }*/
+        int step = strategy.step(v);
+
 
         for (int value = min; value <= max; value += step) {
             v.init(value, Math.min(value + step - 1, max));
             findSolutions();
         }
+
         v.init(min, max);
     }
 
@@ -333,13 +238,18 @@ public class Solver implements ISolver {
     @Override
     public long solve() {
         this.problem = builder.build();
+        this.checker = new Checker(problem);
+        this.solutions.clear();
         this.solutionsCounter = 0;
         this.nodesCounter = 0;
-        this.solutions.clear();
+        this.reducer = new Reducer(problem);
 
-        if (strategy == REDUCE_AND_CHECK_INTERVALS_STRATEGY) {
-            reduce();
+
+        // Appel de la stratégie avant la recherche
+        if (!strategy.before(problem)) {
+            return 0;
         }
+
         findSolutions();
 
         if (verbose) {
@@ -347,6 +257,7 @@ public class Solver implements ISolver {
         }
         return solutionsCounter;
     }
+
 
     // --- Accesseurs ---
     public long getNodesCounter() {
@@ -363,5 +274,9 @@ public class Solver implements ISolver {
     public Solutions getSolutions() {
         return solutions;
     }
+    public Reducer getReducer() {
+        return reducer;
+    }
+
 
 }

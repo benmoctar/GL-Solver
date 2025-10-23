@@ -4,11 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="creation de enum ConstraintType et l'adaptation de ProblemBuilder et Solver au ConstraintType">
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/SolutionEntry.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solutions.java" afterDir="false" />
+    <list default="true" id="a17b64ea-8b68-4cd2-aba6-1780c674b35e" name="Changes" comment="Gestion de solutions">
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Checker.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/DefaultStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/IStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ReduceAndCheckIntervalsStrategy.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Reducer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestChecker.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/fr/univamu/solver/TestReducer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ISolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ISolver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Problem.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/ProblemBuilder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/univamu/solver/Solver.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -55,9 +61,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Record" />
         <option value="Enum" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -96,87 +102,89 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Build GL-Solver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Build gl-solver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.GL-Solver [:fr.univamu.solver.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.GL-Solver [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.GL-Solver [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestInterval.testBuildAllIntervals.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestInterval.testIntervalAdd.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.test4Students.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.testErrorSolution.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.testOpti.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.testOptiSimple.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.testQueens8.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.PrivateTestSolver.testReduction.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestAllDiff.test.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.exhaustiveAdd.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.exhaustiveDiv.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.exhaustiveMul.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.exhaustiveSub.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testAdd.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testDivide.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testExploreOperationAddition.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testExploreOperationDivision.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testExploreOperationSubtraction.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testMultiply.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestInterval.testSubtract.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver (1).executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.allQueens.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.queens.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.sendmory.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.solve (1).executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.solve.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestLocalSolver.test.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.test1Students.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.test2Students.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.test4Students.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.testOpti.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.testOptimization.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.testPrivateSolver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestPrivateSolver.testReduction.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestProblemBuilder.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestProblemBuilder.testConstantVariableCreation.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestProblemBuilder.testSimplifyExpressionWithConstant.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestSolver.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestSolver.sixFoisLuiEgalEux.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestSolver.testABC.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestSolver.testConstraintMul2025.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.TestSolver.testRelationWithConstantReduction.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Tests in 'GL-Solver'.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Tests in 'fr.univamu.solver'.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.gl-solver [check].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.gl-solver [test].executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestAllDiff.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestAllDiff.test.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TestSolver.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/massat/Intellij/mars-rover-2025&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Build GL-Solver.executor": "Run",
+    "Gradle.Build gl-solver.executor": "Run",
+    "Gradle.GL-Solver [:fr.univamu.solver.Main.main()].executor": "Run",
+    "Gradle.GL-Solver [build].executor": "Run",
+    "Gradle.GL-Solver [clean].executor": "Run",
+    "Gradle.PrivateTestInterval.testBuildAllIntervals.executor": "Run",
+    "Gradle.PrivateTestInterval.testIntervalAdd.executor": "Run",
+    "Gradle.PrivateTestSolver.executor": "Run",
+    "Gradle.PrivateTestSolver.test4Students.executor": "Run",
+    "Gradle.PrivateTestSolver.testErrorSolution.executor": "Run",
+    "Gradle.PrivateTestSolver.testOpti.executor": "Run",
+    "Gradle.PrivateTestSolver.testOptiSimple.executor": "Run",
+    "Gradle.PrivateTestSolver.testQueens8.executor": "Run",
+    "Gradle.PrivateTestSolver.testReduction.executor": "Run",
+    "Gradle.TestAllDiff.test.executor": "Run",
+    "Gradle.TestChecker.executor": "Run",
+    "Gradle.TestInterval.executor": "Run",
+    "Gradle.TestInterval.exhaustiveAdd.executor": "Run",
+    "Gradle.TestInterval.exhaustiveDiv.executor": "Run",
+    "Gradle.TestInterval.exhaustiveMul.executor": "Run",
+    "Gradle.TestInterval.exhaustiveSub.executor": "Run",
+    "Gradle.TestInterval.testAdd.executor": "Run",
+    "Gradle.TestInterval.testDivide.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationAddition.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationDivision.executor": "Run",
+    "Gradle.TestInterval.testExploreOperationSubtraction.executor": "Run",
+    "Gradle.TestInterval.testMultiply.executor": "Run",
+    "Gradle.TestInterval.testSubtract.executor": "Run",
+    "Gradle.TestLocalSolver (1).executor": "Run",
+    "Gradle.TestLocalSolver.allQueens.executor": "Run",
+    "Gradle.TestLocalSolver.executor": "Run",
+    "Gradle.TestLocalSolver.queens.executor": "Run",
+    "Gradle.TestLocalSolver.sendmory.executor": "Run",
+    "Gradle.TestLocalSolver.solve (1).executor": "Run",
+    "Gradle.TestLocalSolver.solve.executor": "Run",
+    "Gradle.TestLocalSolver.test.executor": "Run",
+    "Gradle.TestPrivateSolver.executor": "Run",
+    "Gradle.TestPrivateSolver.test1Students.executor": "Run",
+    "Gradle.TestPrivateSolver.test2Students.executor": "Run",
+    "Gradle.TestPrivateSolver.test4Students.executor": "Run",
+    "Gradle.TestPrivateSolver.testOpti.executor": "Run",
+    "Gradle.TestPrivateSolver.testOptimization.executor": "Run",
+    "Gradle.TestPrivateSolver.testPrivateSolver.executor": "Run",
+    "Gradle.TestPrivateSolver.testReduction.executor": "Run",
+    "Gradle.TestProblemBuilder.executor": "Run",
+    "Gradle.TestProblemBuilder.testConstantVariableCreation.executor": "Run",
+    "Gradle.TestProblemBuilder.testSimplifyExpressionWithConstant.executor": "Run",
+    "Gradle.TestReducer.executor": "Run",
+    "Gradle.TestSolver.executor": "Run",
+    "Gradle.TestSolver.sixFoisLuiEgalEux.executor": "Run",
+    "Gradle.TestSolver.testABC.executor": "Run",
+    "Gradle.TestSolver.testConstraintMul2025.executor": "Run",
+    "Gradle.TestSolver.testRelationWithConstantReduction.executor": "Run",
+    "Gradle.Tests in 'GL-Solver'.executor": "Run",
+    "Gradle.Tests in 'fr.univamu.solver'.executor": "Run",
+    "Gradle.gl-solver [check].executor": "Run",
+    "Gradle.gl-solver [test].executor": "Run",
+    "JUnit.TestAllDiff.executor": "Run",
+    "JUnit.TestAllDiff.test.executor": "Run",
+    "JUnit.TestSolver.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/massat/Intellij/mars-rover-2025",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "configurable.group.editor",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/src/main/java/fr/univamu/xxxx" />
@@ -187,7 +195,31 @@
       <recent name="fr.univamu.xxxx" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.TestSolver">
+  <component name="RunManager" selected="Gradle.TestInterval">
+    <configuration name="TestChecker" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;fr.univamu.solver.TestChecker&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="TestInterval" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -236,7 +268,7 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestProblemBuilder.testConstantVariableCreation" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="TestReducer" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
@@ -249,7 +281,7 @@
           <list>
             <option value=":test" />
             <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestProblemBuilder.testConstantVariableCreation&quot;" />
+            <option value="&quot;fr.univamu.solver.TestReducer&quot;" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -284,37 +316,13 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="TestSolver.testRelationWithConstantReduction" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;fr.univamu.solver.TestSolver.testRelationWithConstantReduction&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.TestSolver" />
-        <item itemvalue="Gradle.TestProblemBuilder" />
         <item itemvalue="Gradle.TestInterval" />
-        <item itemvalue="Gradle.TestProblemBuilder.testConstantVariableCreation" />
-        <item itemvalue="Gradle.TestSolver.testRelationWithConstantReduction" />
+        <item itemvalue="Gradle.TestChecker" />
+        <item itemvalue="Gradle.TestProblemBuilder" />
+        <item itemvalue="Gradle.TestSolver" />
+        <item itemvalue="Gradle.TestReducer" />
       </list>
     </recent_temporary>
   </component>
@@ -389,7 +397,7 @@
       <workItem from="1759308516070" duration="4984000" />
       <workItem from="1760708761455" duration="17101000" />
       <workItem from="1760958335416" duration="36877000" />
-      <workItem from="1761158172843" duration="1661000" />
+      <workItem from="1761158172843" duration="14329000" />
     </task>
     <task id="LOCAL-00001" summary="Create">
       <option name="closed" value="true" />
@@ -511,7 +519,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761080341288</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="Gestion de solutions">
+      <option name="closed" value="true" />
+      <created>1761167343031</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1761167343031</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -529,6 +545,7 @@
     <MESSAGE value="Application de design pattern Builder en mettant tout ce qui est constrcution dans ProblemBuilder, la class Problem c'est un record elle est immuable et adaptation de Solver pourqu'elle delegue les taches de construction a ProblemBuilder et enfin le TestProblemBuilder" />
     <MESSAGE value="Simplification du probleme a resoudre" />
     <MESSAGE value="creation de enum ConstraintType et l'adaptation de ProblemBuilder et Solver au ConstraintType" />
-    <option name="LAST_COMMIT_MESSAGE" value="creation de enum ConstraintType et l'adaptation de ProblemBuilder et Solver au ConstraintType" />
+    <MESSAGE value="Gestion de solutions" />
+    <option name="LAST_COMMIT_MESSAGE" value="Gestion de solutions" />
   </component>
 </project>

@@ -1,14 +1,29 @@
 package fr.univamu.solver;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.HashSet;
+import java.util.*;
 
 public class ProblemBuilder {
 
     private final List<Variable> variables = new LinkedList<>();
     private final List<Constraint> constraints = new LinkedList<>();
+    private final Map<Variable, List<Constraint>> varToConstraints = new HashMap<>();
+
+
+    public void addConstraint(ConstraintType type, Variable result, Variable var1, Variable var2) {
+        var c = new Constraint(type, result, var1, var2);
+        constraints.add(c);
+        registerConstraint(c);
+    }
+    private void registerConstraint(Constraint c) {
+        addLink(c.result(), c);
+        addLink(c.var1(), c);
+        addLink(c.var2(), c);
+    }
+
+    private void addLink(Variable v, Constraint c) {
+        if (v == null) return;
+        varToConstraints.computeIfAbsent(v, k -> new ArrayList<>()).add(c);
+    }
 
     // Creation des variables
 
@@ -39,10 +54,10 @@ public class ProblemBuilder {
 
 
 
-    public void addConstraint(ConstraintType type, Variable result, Variable var1, Variable var2) {
+ /*   public void addConstraint(ConstraintType type, Variable result, Variable var1, Variable var2) {
         constraints.add(new Constraint(type, result, var1, var2));
     }
-
+*/
     public void addConstraint(char type, Variable result, Variable var1, Variable var2) {
         constraints.add(new Constraint(ConstraintType.fromChar(type), result, var1, var2));
     }
@@ -52,7 +67,11 @@ public class ProblemBuilder {
 
     public Problem build() {
         simplifyTemporaryVariables();
-        return new Problem(new ArrayList<>(variables), new ArrayList<>(constraints));
+        return new Problem(
+                new ArrayList<>(variables),
+                new ArrayList<>(constraints),
+                new HashMap<>(varToConstraints)
+        );
     }
 
 
