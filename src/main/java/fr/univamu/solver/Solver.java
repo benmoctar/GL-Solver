@@ -5,8 +5,7 @@ import java.util.List;
 
 public class Solver implements ISolver {
 
-    //public static final int CHECK_INTERVALS_STRATEGY = 1;
-    //public static final int REDUCE_AND_CHECK_INTERVALS_STRATEGY = 2;
+
     private final Solutions solutions = new Solutions();
     private IStrategy strategy = new DefaultStrategy();
 
